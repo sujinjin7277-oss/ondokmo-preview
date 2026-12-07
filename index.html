@@ -75,7 +75,7 @@
 <body>
   <header class="shell topbar">
     <a class="brand" href="#top" aria-label="ON독모 홈"><span class="brand-mark">책</span><span class="brand-word"><span class="brand-on">ON</span><span class="brand-rest">독모</span></span></a>
-    <button class="brand-agit" type="button" onclick="toast('준비 중이에요!')">아지트</button><nav class="nav"><a href="#groups">모임 찾기</a><a href="#books">책 둘러보기</a><a href="#about">서비스 소개</a></nav>
+    <button class="brand-agit" type="button" onclick="document.getElementById('agit-coming-soon-overlay').classList.add('show')">아지트</button><nav class="nav"><a href="#groups">모임 찾기</a><a href="#books">책 둘러보기</a><a href="#about">서비스 소개</a></nav>
     <div class="nav-right"><button class="btn theme-toggle" id="theme-toggle" onclick="toggleOndokmoTheme()" aria-label="테마 전환" title="테마 전환"><span id="theme-toggle-icon">☼</span><span id="theme-toggle-label" hidden>아이보리 화면</span></button><button class="btn btn-quiet top-user-nav" onclick="openMyClubs()">나의 모임</button><button class="btn btn-quiet top-user-nav" onclick="openMyPage()">마이페이지</button><button class="btn btn-quiet top-user-nav top-logout" id="top-account" onclick="topAccountAction()" aria-label="로그인" title="로그인"><span class="logout-icon" aria-hidden="true">↪</span><span class="logout-label">로그인</span></button><button class="btn btn-primary" onclick="openCreate()">모임 만들기</button><button class="mobile-menu" onclick="openCreate()" aria-label="모임 만들기">＋</button><button class="avatar" id="profile-avatar" onclick="openMyPage()" title="마이페이지">나</button></div>
   </header>
   <main class="shell" id="top">
@@ -433,7 +433,8 @@ body:not(.theme-light) .chat-club-item,body:not(.theme-light) .chat-club-item:ho
 .book-register-success p{color:var(--muted);line-height:1.7}
 .book-register-success p strong{color:var(--ink)}
 .book-register-success .modal-actions{justify-content:center;margin-top:20px}
-</style></body>
+</style><div class="overlay" id="agit-coming-soon-overlay" onclick="if(event.target===this)this.classList.remove('show')"><div class="modal" style="width:min(360px,100%);text-align:center;padding:30px"><div class="modal-top"><span style="width:34px"></span><div style="text-align:center"><div class="eyebrow">ON독모 아지트</div><h2 style="margin:8px 0 0">준비 중이에요!</h2></div><button class="close" type="button" onclick="document.getElementById('agit-coming-soon-overlay').classList.remove('show')" aria-label="닫기">×</button></div><p style="color:#666;font-size:14px;margin:18px 0">아지트 공간은 곧 만날 수 있도록 준비하고 있어요.</p><div class="modal-actions" style="justify-content:center"><button class="btn btn-primary" type="button" onclick="document.getElementById('agit-coming-soon-overlay').classList.remove('show')">확인</button></div></div></div>
+</body>
   </style><script>
 let clubEntryMode='join';let clubEntryState='reading';
 const originalOpenRecommendedClub=window.openRecommendedClub;
